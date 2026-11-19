@@ -84,3 +84,10 @@ Errors:
 - `BufferTooShortError(NetworkByteOrderError)` — carries `needed` and `got`.
 - `ValueOutOfRangeError(NetworkByteOrderError)` — carries `value` and `width`
   (the bit width, 16, 32, or 64).
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
